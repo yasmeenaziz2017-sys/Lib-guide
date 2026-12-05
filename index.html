@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل المكتبة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#f4f8f7;--sf:#fff;--ink:#16302c;--mut:#5b6f6b;--sci:#0f8b7e;--home:#d6457a;--line:#c9d9d5;--on:#fff;--hi:#ffb703;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a19;--sf:#172524;--ink:#e6f1ee;--mut:#9fb5b0;--sci:#3cc4b3;--home:#f27aa5;--line:#2f4542;--on:#0f1a19;--hi:#ffc84a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a19;--sf:#172524;--ink:#e6f1ee;--mut:#9fb5b0;--sci:#3cc4b3;--home:#f27aa5;--line:#2f4542;--on:#0f1a19;--hi:#ffc84a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+h1{margin:0;font-size:1.8rem;font-weight:800;text-align:center}
+.sub{margin:2px 0 14px;color:var(--mut);text-align:center;font-size:.95rem}
+.f{display:grid;gap:4px;margin-bottom:10px;font-size:.9rem;color:var(--mut)}
+select{width:100%;font:inherit;color:var(--ink);background:var(--sf);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+select:focus,.chip:focus-visible{outline:3px solid var(--sci);outline-offset:2px}
+.chips{display:grid;gap:6px;margin-bottom:12px}
+.gh{font-weight:700;font-size:.85rem;color:var(--mut);margin-top:4px}
+.gc{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-weight:500;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res{background:var(--sf);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.res b{font-size:1.1rem}
+.res p{margin:4px 0 0;color:var(--mut)}
+svg.map{width:100%;height:auto;background:var(--sf);border:1.5px solid var(--line);border-radius:14px}
+.sec rect{fill:color-mix(in srgb,var(--c,#0f8b7e) 24%,var(--sf));stroke:var(--c,var(--sci));stroke-width:1.5}
+.sec.q rect{fill:var(--bg);stroke:var(--mut);stroke-dasharray:4 3;opacity:.8}
+.sec text{fill:var(--ink);font-weight:700;text-anchor:middle}
+.sec.q text{fill:var(--mut);font-weight:500}
+.sec.pil text{fill:#fff;font-weight:700}
+.sec.on rect{fill:var(--hi);stroke:var(--ink);stroke-width:2.5;opacity:1}
+.sec.on text{fill:#16302c}
+.path{fill:none;stroke:var(--home);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 8;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-10}}
+@media (prefers-reduced-motion:reduce){.path{animation:none;stroke-dasharray:none}}
+.note{margin-top:14px;text-align:center;color:var(--mut);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>دليل المكتبة</h1>
+<p class="sub">اختر القسم وهنوريك طريقه من مكانك</p>
+<div class="f">عايز تروح فين؟<select id="to" aria-label="القسم"></select></div>
+<div class="chips" id="chips"></div>
+<div class="f">أنا عند<select id="from" aria-label="مكانك"></select></div>
+<div class="res" id="res"></div>
+<svg class="map" id="map" viewBox="0 0 360 470" role="img" aria-label="خريطة المكتبة"></svg>
+<p class="note">النسخة التجريبية مرسومة من مخطط تقريبي.</p>
+</div>
+<script>
+var NS="http://www.w3.org/2000/svg",W=document.getElementById("map");
+var SH=["الفيزياء","علم الحيوان","النبات والميكروبيولوجي","الكيمياء","الرياضيات وعلوم الحاسب"],
+NTH=["أول قسم بعد الباب على يمينك","تاني قسم على يمينك","تالت قسم على يمينك","رابع قسم، قبل الأخير على يمينك","آخر قسم في الصف على أقصى اليمين"];
+var I=[],SC=["#3b82f6","#f97316","#16a34a","#8b5cf6","#14b8a6"];
+SH.forEach(function(n,i){I.push({id:"s"+i,n:n,r:[163+32*i,332,32,128],a:[179+32*i,324],lb:[n],fs:9,c:SC[i],ic:"📚",
+how:"ادخل من الباب ولف يمينك، هتلاقي أقسام الرفوف جنب بعض على الحائط. "+n+" هو "+NTH[i]+"."})});
+I.push(
+{id:"inf",n:"جهاز المترددين ومكتب الرد على الأسئلة والاستفسارات",r:[34,303,66,29],a:[67,293],h:1,lb:["جهاز المترددين","ومكتب الرد على","الأسئلة والاستفسارات"],fs:6.3,how:"هتلاقيه على شمالك مباشرة أول ما تدخل من الباب."},
+{id:"pc",n:"أجهزة الحاسب الآلي",r:[11,229,22,90],a:[42,274],lb:["أجهزة الحاسب"],fs:9,how:"بعد ما تدخل من الباب هتلاقيها على الجدار الأيسر قريب منك."},
+{id:"th",n:"مكتب مسؤول قسمي الكيمياء والجيولوجيا",r:[11,106,26,84],a:[46,148],lb:["مكتب مسؤول","قسمي الكيمياء","والجيولوجيا"],fs:8,how:"مكتب المسؤول على الجدار الأيسر، بعد أجهزة الحاسب بمسافة."},
+{id:"cu",n:"قسم الكتب الثقافية",r:[322,10,24,96],a:[314,58],lb:["الكتب","الثقافية"],fs:9,how:"في الركن الأمامي الأيمن، على أقصى يمين الصالة."},
+{id:"cb",n:"دولاب أحدث ما ورد",r:[314,155,24,66],a:[306,188],lb:["دولاب","أحدث","ما ورد"],fs:8.5,how:"على الجدار الأيمن، تقريبًا في نص الصالة."},
+{id:"hl1",n:"مسؤول قسم علم الحيوان والفيزياء",r:null,box:"L",a:[137,52],how:"امشِ للأمام في الصالة لحد الجدار الأمامي، وهتلاقي مكتب المسؤول في المربع اللي على الشمال."},
+{id:"hr1",n:"مسؤول قسمي الرياضيات وعلوم الحاسب والنبات والميكروبيولوجي",r:null,box:"R",a:[229,52],how:"امشِ للأمام في الصالة لحد الجدار الأمامي، وهتلاقي مكتب المسؤول في المربع اللي على اليمين."},
+{id:"ex",n:"امتحانات السنوات السابقة",r:[306,230,40,76],a:[298,268],lb:["امتحانات","السنوات السابقة"],fs:8,how:"على الجدار الأيمن، منضدة كبيرة بعد دولاب أحدث ما ورد."},
+{id:"lk",n:"دواليب حفظ الأمانات",r:[140,352,22,86],a:[120,324],out:1,c:"#0891b2",ic:"🔒",lb:[],fs:8,how:"برّه المكتبة، قبل ما تدخل من الباب، على يمينك."},
+{id:"tb",n:"مساحة الترابيزات والكراسي",r:null,a:[175,95],how:"ترابيزات وكراسي في وسط الصالة وعلى جانبي العمود، وقدام الشاشة مساحة فاضية."});
+var ST={pc:["#64748b","🖥️"],th:["#dc2626","👤"],cu:["#b45309","📖"],cb:["#0d9488","🆕"],ex:["#ca8a04","📝"],inf:["#2563eb",""]};I.forEach(function(s){var z=ST[s.id];if(z){s.c=z[0];s.ic=z[1]}});
+var OB=[[104,227,28,70],[92,15,90,28],[188,15,83,28],[10,332,153,128],[190,149,22,70],[175,219,50,14]];
+I.forEach(function(s){if(s.r)OB.push(s.r)});
+var CS=8,GW=45,GH=59,BL=new Uint8Array(GW*GH);
+for(var y=0;y<GH;y++)for(var x=0;x<GW;x++){var px=x*CS+4,py=y*CS+4,b=px<14||px>346||py<14||py>456;
+OB.forEach(function(o){if(px>o[0]-3&&px<o[0]+o[2]+3&&py>o[1]-3&&py<o[1]+o[3]+3)b=true});BL[y*GW+x]=b?1:0}
+function cell(p){return Math.min(GH-1,Math.floor(p[1]/CS))*GW+Math.min(GW-1,Math.floor(p[0]/CS))}
+function ctr(c){return[(c%GW)*CS+4,Math.floor(c/GW)*CS+4]}
+function route(sp,tp){var s=cell(sp),t=cell(tp),B=BL.slice(),D=new Int32Array(GW*GH*4).fill(1e9),P=new Int32Array(GW*GH*4).fill(-1),Q=[],dx=[1,-1,0,0],dy=[0,0,1,-1],d,c,i,a,st,nd;
+B[s]=0;B[t]=0;
+for(d=0;d<4;d++){D[s*4+d]=0;(Q[0]=Q[0]||[]).push(s*4+d)}
+for(c=0;c<Q.length;c++){a=Q[c];if(!a)continue;
+for(i=0;i<a.length;i++){st=a[i];if(D[st]!==c)continue;var ce=st>>2;d=st&3;
+if(ce===t){var pts=[];for(var z=st;z!==-1;z=P[z])pts.push(ctr(z>>2));pts.reverse();
+var o=[pts[0]];for(var k=1;k<pts.length-1;k++){if((pts[k][0]-pts[k-1][0])!==(pts[k+1][0]-pts[k][0])||(pts[k][1]-pts[k-1][1])!==(pts[k+1][1]-pts[k][1]))o.push(pts[k])}
+o.push(pts[pts.length-1]);return o}
+var x=ce%GW,y=(ce-x)/GW;
+for(nd=0;nd<4;nd++){var nx=x+dx[nd],ny=y+dy[nd];if(nx<0||ny<0||nx>=GW||ny>=GH)continue;var nc=ny*GW+nx;if(B[nc])continue;
+var co=c+1+(nd!==d?4:0),ns=nc*4+nd;if(co<D[ns]){D[ns]=co;P[ns]=st;(Q[co]=Q[co]||[]).push(ns)}}}}
+return null}
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(g,s,x,y,fs,rot){var t=el("text",{x:x,y:y,"font-size":fs},g);if(rot)t.setAttribute("transform","rotate(-90 "+rot[0]+" "+rot[1]+")");t.textContent=s}
+var to=document.getElementById("to"),from=document.getElementById("from"),chips=document.getElementById("chips"),res=document.getElementById("res"),DOOR=[120,324];
+var GR=[["الأقسام",["s0","s1","s2","s3","s4","cu"]],["مكاتب المسؤولين",["hl1","hr1","th"]],["الأجهزة والخدمات",["pc","cb","ex"]],["أماكن أخرى",["inf","tb","lk"]]],
+CL={hl1:"علم الحيوان والفيزياء",hr1:"الرياضيات وعلوم الحاسب والنبات والميكروبيولوجي",hr2:"",th:"الكيمياء والجيولوجيا",pc:"أجهزة الحاسب الآلي",cb:"دولاب أحدث ما ورد",cu:"قسم الكتب الثقافية",ex:"امتحانات السنوات السابقة",inf:"جهاز المترددين والاستفسارات",tb:"الترابيزات والكراسي",lk:"دواليب الأمانات"};
+function byId(i){return I.filter(function(s){return s.id===i})[0]}
+from.innerHTML='<option value="door">باب المكتبة</option>';
+GR.forEach(function(g){var og=document.createElement("optgroup");og.label=g[0];var og2=document.createElement("optgroup");og2.label=g[0];
+var h=document.createElement("div");h.className="gh";h.textContent=g[0];chips.appendChild(h);var w=document.createElement("div");w.className="gc";chips.appendChild(w);
+g[1].forEach(function(i){var s=byId(i),o=document.createElement("option");o.value=s.id;o.textContent=s.n;og.appendChild(o);og2.appendChild(o.cloneNode(true));
+var b=document.createElement("button");b.className="chip";b.dataset.id=s.id;b.textContent=CL[s.id]||s.n;b.setAttribute("aria-pressed","false");w.appendChild(b)});
+to.appendChild(og);from.appendChild(og2)});
+function pt(id){return id==="door"?DOOR:I.filter(function(s){return s.id===id})[0].a}
+function draw(){W.innerHTML="";var t=to.value,f=from.value;
+var df=el("defs",{},W),pa=el("pattern",{id:"hh",width:8,height:8,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},df);el("line",{x1:0,y1:0,x2:0,y2:8,stroke:"var(--line)","stroke-width":2},pa);
+el("rect",{x:10,y:10,width:340,height:450,rx:6,fill:"none",stroke:"var(--mut)","stroke-width":2.5},W);
+var tg=el("g",{class:"sec q"+(t==="tb"?" on":"")},W);el("rect",{x:62,y:58,width:228,height:162,rx:10},tg);
+[95,125,155,185].forEach(function(yy){[88,124,160,196,240,276].forEach(function(xx){if(yy>140&&xx===196)return;el("rect",{x:xx-12,y:yy-5,width:24,height:10,rx:2.5,style:"fill:var(--sf);stroke:var(--mut);stroke-width:1.2;stroke-dasharray:none;opacity:1"},tg);[[-10,-12],[4,-12],[-10,7],[4,7]].forEach(function(o){el("rect",{x:xx+o[0],y:yy+o[1],width:6,height:5,rx:1.5,style:"fill:var(--mut);stroke:none;stroke-dasharray:none;opacity:.6"},tg)})})});
+var bx=I.filter(function(z){return z.id===t})[0].box,G=el("g",{class:"sec"+(bx==="L"?" on":"")},W);
+el("rect",{x:92,y:15,width:90,height:28,rx:4,style:"--c:#dc2626"},G);tx(G,"مكتب مسؤول قسمي",137,23,6.5);tx(G,"علم الحيوان",137,30,6.5);tx(G,"والفيزياء",137,37,6.5);
+G=el("g",{class:"sec"+(bx==="R"?" on":"")},W);el("rect",{x:188,y:15,width:83,height:28,rx:4,style:"--c:#dc2626"},G);tx(G,"مكتب مسؤول قسمي",229.5,22.5,6);tx(G,"النبات والميكروبيولوجي",229.5,29.5,6);tx(G,"والرياضيات وعلوم الحاسب",229.5,36.5,6);
+el("rect",{x:10,y:332,width:153,height:128,fill:"url(#hh)",stroke:"var(--mut)","stroke-width":1.5},W);
+var hg=el("g",{class:"sec q"},W);tx(hg,"خارج المكتبة",56,400,9);
+
+G=el("g",{class:"sec pil"},W);el("rect",{x:190,y:149,width:22,height:70,rx:3,style:"fill:#475569;stroke:#1e293b;stroke-width:1.5;stroke-dasharray:none;opacity:1"},G);tx(G,"عمود",201,184,9,[201,184]);
+G=el("g",{class:"sec pil"},W);el("rect",{x:175,y:219,width:50,height:14,rx:2,style:"fill:#0f172a;stroke:#94a3b8;stroke-width:1.5;stroke-dasharray:none;opacity:1"},G);tx(G,"شاشة تلفاز",200,229,7.5);
+tx(tg,"مساحة الترابيزات والكراسي",175,72,11);
+el("line",{x1:100,y1:332,x2:140,y2:332,stroke:"var(--sci)","stroke-width":5},W);
+var dl=el("g",{class:"sec q"},W);tx(dl,"باب المكتبة",120,347,8.5);
+var en=el("g",{fill:"none",stroke:"var(--mut)","stroke-width":1.3},W);el("rect",{x:106,y:242,width:12,height:40,rx:4},en);el("rect",{x:106,y:229,width:12,height:10,rx:3},en);el("rect",{x:106,y:285,width:12,height:10,rx:3},en);el("circle",{cx:127,cy:262,r:4},en);
+var et=el("text",{x:92,y:265,"font-size":7,"text-anchor":"middle",fill:"var(--mut)"},W);et.textContent="أنتريه";
+I.forEach(function(s){if(!s.r)return;var r=s.r,g=el("g",{class:"sec"+(s.id===t?" on":"")},W);el("rect",{x:r[0],y:r[1],width:r[2],height:r[3],rx:4,style:"--c:"+(s.c||"#0f8b7e")},g);
+var cx=r[0]+r[2]/2,cy=r[1]+r[3]/2,n=s.lb.length;
+s.lb.forEach(function(l,k){tx(g,l,cx,cy+(k-(n-1)/2)*(s.fs+2)+s.fs/3,s.fs,s.h?null:[cx,cy])});if(s.ic&&!s.h)tx(g,s.ic,cx,r[1]+13,11);if(s.id==="lk"){for(var i=1;i<2;i++)el("line",{x1:r[0]+i*r[2]/2,y1:r[1]+22,x2:r[0]+i*r[2]/2,y2:r[1]+r[3],stroke:"#0891b2","stroke-width":1},g);for(var j=0;j<4;j++)el("line",{x1:r[0],y1:r[1]+22+j*16,x2:r[0]+r[2],y2:r[1]+22+j*16,stroke:"#0891b2","stroke-width":1},g);tx(g,"دواليب حفظ الأمانات",131,395,7,[131,395])}});
+var a=pt(f),b=pt(t),R=f===t?null:route(a,b);
+if(R)el("polyline",{points:R.map(function(p){return p.join(",")}).join(" "),class:"path"},W);
+var A=R?R[0]:a,B=R?R[R.length-1]:b;
+el("circle",{cx:A[0],cy:A[1],r:6,fill:"var(--sci)",stroke:"var(--on)","stroke-width":2},W);
+el("circle",{cx:B[0],cy:B[1],r:8,fill:"var(--home)",stroke:"var(--on)","stroke-width":2.5},W);
+var s=I.filter(function(z){return z.id===t})[0],m;
+if(f===t)m="إنت في المكان ده بالفعل.";else if(!R)m="مش قادر أحدد المسار.";else m=(f==="door"||s.out)?s.how:"اتبع الخط المتحرك من مكانك لحد "+s.n.replace("*","")+".";
+res.innerHTML="<b>"+s.n+"</b><p>"+m+"</p>";
+[].forEach.call(chips.querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",c.dataset.id===t)})}
+to.onchange=from.onchange=draw;
+chips.onclick=function(e){var c=e.target.closest(".chip");if(c){to.value=c.dataset.id;draw()}};
+draw();
+</script>
+</body>
+</html>
